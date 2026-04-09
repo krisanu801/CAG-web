@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Beyond Euclid: Curvature-Adaptive Generalization for Neural Networks on Manifolds</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+Pro:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1a2a6c;
+            --accent-color: #b21f1f;
+            --text-color: #333;
+            --bg-color: #fff;
+            --max-width: 900px;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            padding: 5rem 2rem 3rem;
+            text-align: center;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            border-bottom: 1px solid #eee;
+        }
+        h1 {
+            font-family: 'Source Serif Pro', serif;
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            line-height: 1.2;
+        }
+        .authors {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        .affiliation {
+            font-style: italic;
+            color: #555;
+            font-size: 1.1rem;
+        }
+        .venue {
+            margin-top: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        main {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+        section {
+            margin-bottom: 5rem;
+        }
+        h2 {
+            font-family: 'Source Serif Pro', serif;
+            font-size: 2rem;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+            margin-top: 3rem;
+            color: var(--primary-color);
+        }
+        h3 {
+            font-family: 'Source Serif Pro', serif;
+            font-size: 1.5rem;
+            margin-top: 2rem;
+            color: #444;
+        }
+        .abstract {
+            background: #f9f9f9;
+            padding: 2.5rem;
+            border-radius: 12px;
+            font-style: italic;
+            margin-bottom: 4rem;
+            border-left: 6px solid var(--primary-color);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .theory-box {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+            position: relative;
+        }
+        .theory-box::before {
+            content: "Theorem";
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: var(--primary-color);
+            color: white;
+            padding: 2px 12px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .math-block {
+            background: #f4f7f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            overflow-x: auto;
+            font-size: 1.1rem;
+        }
+        .figure {
+            text-align: center;
+            margin: 3.5rem 0;
+        }
+        .figure img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        .caption {
+            margin-top: 1.2rem;
+            font-size: 0.95rem;
+            color: #666;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.5;
+        }
+        .links {
+            margin-top: 2.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .links a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 700;
+            border: 2px solid var(--primary-color);
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        .links a:hover {
+            background: var(--primary-color);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2.5rem 0;
+            font-size: 0.95rem;
+        }
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        th {
+            background-color: #f8f9fa;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        footer {
+            text-align: center;
+            padding: 4rem;
+            color: #999;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+            background: #fafafa;
+        }
+        .highlight {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Learning Beyond Euclid: Curvature-Adaptive Generalization for Neural Networks on Manifolds</h1>
+    <div class="authors">Krisanu Sarkar</div>
+    <div class="affiliation">Indian Institute of Technology Bombay</div>
+    <div class="venue">ArXiv Preprint 2025</div>
+    <div class="links">
+        <a href="https://arxiv.org/pdf/2507.02999.pdf" target="_blank" style="background-color: var(--primary-color); color: white;">Paper (PDF)</a>
+        <a href="https://github.com/krisanu801/CAG" target="_blank">Code (CAG)</a>
+        <a href="https://arxiv.org/search/cs?query=Sarkar%2C+Krisanu&searchtype=author&abstracts=show&order=-announced_date_first&size=50" target="_blank">ArXiv Profile</a>
+    </div>
+</header>
+
+<main>
+    <section class="abstract">
+        <h2>Abstract</h2>
+        <p>
+            In this work, we develop new generalization bounds for neural networks trained on data supported on <strong>Riemannian manifolds</strong>. Existing generalization theories often rely on complexity measures derived from Euclidean geometry, which fail to account for the intrinsic structure of non-Euclidean spaces. Our analysis introduces a <strong>geometric refinement</strong>: we derive covering number bounds that explicitly incorporate manifold-specific properties such as <strong>sectional curvature, volume growth, and injectivity radius</strong>. These geometric corrections lead to sharper Rademacher complexity bounds for classes of Lipschitz neural networks defined on compact manifolds. We illustrate the tightness of our bounds in negatively curved spaces, where exponential volume growth leads to provably higher complexity, and in positively curved spaces, where curvature acts as a regularizing factor.
+        </p>
+    </section>
+
+    <section>
+        <h2>Theoretical Framework</h2>
+        <p>
+            We consider a compact, smooth Riemannian manifold \((\mathcal{M}, g, \mu)\) with sectional curvature bounded as \(\kappa_{\min} \leq \sec \leq \kappa_{\max}\). Our goal is to analyze the generalization properties of neural networks \(f: \mathcal{M} \to \mathbb{R}\) from a class \(\mathcal{F}\) of \(L\)-Lipschitz functions.
+        </p>
+
+        <div class="theory-box">
+            <h3>Manifold Covering Number</h3>
+            <p>For \(\epsilon < \frac{1}{2}\text{inj}(\mathcal{M})\), the covering number of the manifold with respect to geodesic distance satisfies:</p>
+            <div class="math-block">
+                \[ \log N(\mathcal{M}, \epsilon, d_g) \leq \log \left( \frac{\text{Vol}(\mathcal{M})}{\inf_{x \in \mathcal{M}} \text{Vol}(B(x, \epsilon/2))} \right) + C\sqrt{|\kappa_{\max}|}\epsilon \]
+            </div>
+            <p>Using Bishop-Gromov volume comparison, we capture how curvature constrains the density of points required to cover the manifold.</p>
+        </div>
+
+        <div class="theory-box">
+            <h3>Curvature-Adaptive Generalization Bound</h3>
+            <p>With probability at least \(1 - \delta\), for all \(f \in \mathcal{F}\), the generalization error is bounded by:</p>
+            <div class="math-block">
+                \[ |R(f) - \hat{R}_n(f)| \leq \mathcal{O} \left( \frac{L_\ell \sqrt{d \log(L\sqrt{n}) + \psi(\kappa_{\max}, L)}}{n^{1/d}} + B\sqrt{\frac{\log(1/\delta)}{n}} \right) \]
+            </div>
+            <p>where the curvature penalty <span class="highlight">\(\psi(\kappa, L) = \sqrt{|\kappa|}/L\)</span> captures the complexity increase due to negative curvature.</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>Key Insights</h2>
+        <ul>
+            <li><strong>Intrinsic Dimension vs. Ambient Dimension:</strong> Our bounds scale with the intrinsic dimension \(d\) of the manifold rather than the ambient Euclidean dimension \(D\), providing much tighter guarantees for data on low-dimensional manifolds.</li>
+            <li><strong>Curvature as a Complexity Driver:</strong> Negatively curved spaces (hyperbolic) exhibit exponential volume growth, leading to higher covering numbers and thus higher sample complexity. Conversely, positive curvature (spherical) acts as a natural regularizer.</li>
+            <li><strong>Geometric Refinement:</strong> By incorporating the injectivity radius and sectional curvature, we recover classical Euclidean results as a special case when \(\kappa = 0\).</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Experimental Validation</h2>
+        <p>
+            We empirically validate our curvature-dependent generalization bounds through synthetic manifold experiments and real-world data embeddings.
+        </p>
+
+        <div class="figure">
+            <img src="CAG3.png" alt="Generalization Gap vs Sample Size">
+            <div class="caption"><strong>Figure 1: Generalization Gap vs. Sample Size.</strong> Our bound (red/blue dashed) more accurately predicts the decay rate of the empirical gap across different geometries (Spherical, Hyperbolic, Euclidean) compared to ambient Euclidean bounds.</div>
+        </div>
+
+        <div class="figure">
+            <img src="CAG5.png" alt="Curvature Ablation Study">
+            <div class="caption"><strong>Figure 2: Curvature Ablation.</strong> The generalization gap increases significantly as the manifold curvature becomes more negative, confirming the theoretical prediction of the \(\psi(\kappa, L)\) term.</div>
+        </div>
+
+        <h3>Real-World Embedding Geometry</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Dataset</th>
+                    <th>Ambient \(D\)</th>
+                    <th>Intrinsic \(d\)</th>
+                    <th>Curvature \(\kappa\)</th>
+                    <th>Improvement over Euclidean</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Swiss Roll</td>
+                    <td>3</td>
+                    <td>2.1</td>
+                    <td>0.2553</td>
+                    <td>91.2%</td>
+                </tr>
+                <tr>
+                    <td>MNIST Digits</td>
+                    <td>64</td>
+                    <td>7.5</td>
+                    <td>0.0146</td>
+                    <td>77.5%</td>
+                </tr>
+                <tr>
+                    <td>Noisy Sphere</td>
+                    <td>3</td>
+                    <td>2.3</td>
+                    <td>6.9138</td>
+                    <td>89.5%</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="figure">
+            <img src="CAG6.png" alt="Manifold Visualization">
+            <div class="caption"><strong>Figure 3: Manifold Visualization.</strong> Visualization of the learned representations and their estimated intrinsic geometric properties.</div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Conclusion</h2>
+        <p>
+            This work bridges the gap between <strong>differential geometry</strong> and <strong>statistical learning theory</strong>. By deriving generalization guarantees that explicitly account for the Riemannian structure of the data domain, we provide a more principled understanding of how intrinsic geometry affects the learning capacity of neural networks. Our findings have significant implications for geometric deep learning, particularly in choosing appropriate latent space geometries for structured data.
+        </p>
+    </section>
+</main>
+
+<footer>
+    &copy; 2026 Krisanu Sarkar. Learning Beyond Euclid: Curvature-Adaptive Generalization.
+</footer>
+
+</body>
+</html>
